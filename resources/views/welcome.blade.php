@@ -112,7 +112,7 @@
         /* Hero Section */
         .hero-section {
             min-height: 100vh;
-            padding-top: 120px;
+            padding-top: 260px;
             padding-bottom: 60px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             position: relative;
