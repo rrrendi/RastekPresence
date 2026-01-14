@@ -570,12 +570,14 @@
                         <span>Dashboard</span>
                     </a>
                 </li>
+                @if(Auth::user()->peran === 'pegawai')
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('presensi.*') ? 'active' : '' }}" href="{{ route('presensi.index') }}">
                         <i class="bi bi-calendar-check"></i>
                         <span>Presensi</span>
                     </a>
                 </li>
+                @endif
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('izin.*') ? 'active' : '' }}" href="{{ route('izin.index') }}">
                         <i class="bi bi-file-earmark-text"></i>

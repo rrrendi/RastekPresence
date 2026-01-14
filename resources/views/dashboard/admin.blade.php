@@ -21,7 +21,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-3">
             <div class="card stat-card success">
                 <div class="card-body">
@@ -37,7 +37,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-3">
             <div class="card stat-card danger">
                 <div class="card-body">
@@ -53,7 +53,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-3">
             <div class="card stat-card warning">
                 <div class="card-body">
@@ -70,7 +70,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Chart dan Tabel -->
     <div class="row g-4">
         <!-- Chart Presensi -->
@@ -84,7 +84,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Izin Menunggu -->
         <div class="col-lg-4">
             <div class="card">
@@ -95,10 +95,10 @@
                 <div class="card-body" style="max-height: 300px; overflow-y: auto;">
                     @forelse($izinMenungguList as $izin)
                     <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
-                        <img src="{{ $izin->user->foto_profil ? asset('storage/' . $izin->user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($izin->user->nama) }}" 
-                             class="rounded-circle me-3" 
-                             width="40" 
-                             height="40">
+                        <img src="{{ $izin->user->foto_profil ? asset('storage/' . $izin->user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($izin->user->nama) }}"
+                            class="rounded-circle me-3"
+                            width="40"
+                            height="40">
                         <div class="flex-grow-1">
                             <div class="fw-bold">{{ $izin->user->nama }}</div>
                             <small class="text-muted">{{ $izin->getJenisIzinLabel() }}</small>
@@ -114,7 +114,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Presensi Hari Ini -->
     <div class="row g-4 mt-1">
         <div class="col-12">
@@ -133,6 +133,7 @@
                                     <th>Waktu Masuk</th>
                                     <th>Waktu Keluar</th>
                                     <th>Status</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -141,45 +142,53 @@
                                     <td>{{ $index + 1 }}</td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <img src="{{ $presensi->user->foto_profil ? asset('storage/' . $presensi->user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($presensi->user->nama) }}" 
-                                                 class="rounded-circle me-2" 
-                                                 width="32" 
-                                                 height="32">
+                                            <img src="{{ $presensi->user->foto_profil ? asset('storage/' . $presensi->user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($presensi->user->nama) }}"
+                                                class="rounded-circle me-2"
+                                                width="32"
+                                                height="32">
                                             {{ $presensi->user->nama }}
                                         </div>
                                     </td>
                                     <td>{{ $presensi->user->jabatan }}</td>
                                     <td>
                                         @if($presensi->waktu_masuk)
-                                            <i class="bi bi-clock text-success"></i>
-                                            {{ $presensi->waktu_masuk->format('H:i') }}
+                                        <i class="bi bi-clock text-success"></i>
+                                        {{ $presensi->waktu_masuk->format('H:i') }}
                                         @else
-                                            <span class="text-muted">-</span>
+                                        <span class="text-muted">-</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if($presensi->waktu_keluar)
-                                            <i class="bi bi-clock text-danger"></i>
-                                            {{ $presensi->waktu_keluar->format('H:i') }}
+                                        <i class="bi bi-clock text-danger"></i>
+                                        {{ $presensi->waktu_keluar->format('H:i') }}
                                         @else
-                                            <span class="text-muted">-</span>
+                                        <span class="text-muted">-</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if($presensi->status === 'hadir')
-                                            <span class="badge bg-success">Hadir</span>
+                                        <span class="badge bg-success">Hadir</span>
                                         @elseif($presensi->status === 'terlambat')
-                                            <span class="badge bg-warning">Terlambat</span>
+                                        <span class="badge bg-warning">Terlambat</span>
                                         @elseif($presensi->status === 'izin')
-                                            <span class="badge bg-info">Izin</span>
+                                        <span class="badge bg-info">Izin</span>
                                         @else
-                                            <span class="badge bg-danger">Alpa</span>
+                                        <span class="badge bg-danger">Alpa</span>
                                         @endif
+                                    </td>
+                                    <!-- Di bagian tabel, update kolom Aksi -->
+                                    <td>
+                                        <a href="{{ route('rekap.detail', ['id' => $presensi->id, 'from' => 'dashboard']) }}"
+                                            class="btn btn-sm btn-info"
+                                            title="Lihat Detail & Log Aktivitas">
+                                            <i class="bi bi-eye"></i> Detail
+                                        </a>
                                     </td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-muted">Belum ada presensi hari ini</td>
+                                    <td colspan="7" class="text-center text-muted">Belum ada presensi hari ini</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -196,12 +205,12 @@
 <script>
     // Chart Presensi
     const ctx = document.getElementById('chartPresensi').getContext('2d');
-    
+
     // Data dari controller - PERBAIKAN
     const chartDataFromServer = <?php echo json_encode($chartData); ?>;
     const chartLabels = chartDataFromServer.map(item => item.tanggal);
     const chartValues = chartDataFromServer.map(item => item.hadir);
-    
+
     new Chart(ctx, {
         type: 'line',
         data: {

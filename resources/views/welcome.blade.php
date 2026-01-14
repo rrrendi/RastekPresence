@@ -41,7 +41,7 @@
         
         /* Navbar */
         .navbar-custom {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(0, 0, 0, 0.51);
             backdrop-filter: blur(10px);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             padding: 1.25rem 0;

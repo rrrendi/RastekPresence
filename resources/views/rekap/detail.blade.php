@@ -17,30 +17,30 @@
                     <!-- Data Pegawai -->
                     <div class="row mb-4">
                         <div class="col-md-2">
-                            <img src="{{ $presensi->user->foto_profil ? asset('storage/' . $presensi->user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($presensi->user->nama) }}"
-                                class="img-fluid rounded-circle"
-                                alt="Foto Profil">
+                            <img src="{{ $presensi->user->foto_profil ? asset('storage/' . $presensi->user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($presensi->user->nama) }}" 
+                                 class="img-fluid rounded-circle" 
+                                 alt="Foto Profil">
                         </div>
                         <div class="col-md-10">
                             <h5>{{ $presensi->user->nama }}</h5>
                             <p class="mb-1 text-muted">{{ $presensi->user->jabatan }} - {{ $presensi->user->divisi }}</p>
                             <p class="mb-0">
-                                Status:
+                                Status: 
                                 @if($presensi->status === 'hadir')
-                                <span class="badge bg-success">Hadir</span>
+                                    <span class="badge bg-success">Hadir</span>
                                 @elseif($presensi->status === 'terlambat')
-                                <span class="badge bg-warning">Terlambat ({{ $presensi->hitungKeterlambatan() }} menit)</span>
+                                    <span class="badge bg-warning">Terlambat ({{ $presensi->hitungKeterlambatan() }} menit)</span>
                                 @elseif($presensi->status === 'izin')
-                                <span class="badge bg-info">Izin</span>
+                                    <span class="badge bg-info">Izin</span>
                                 @else
-                                <span class="badge bg-danger">Alpa</span>
+                                    <span class="badge bg-danger">Alpa</span>
                                 @endif
                             </p>
                         </div>
                     </div>
-
+                    
                     <hr>
-
+                    
                     <!-- Informasi Presensi -->
                     <div class="row mb-4">
                         <div class="col-md-6">
@@ -51,32 +51,33 @@
                                         Presensi Masuk
                                     </h6>
                                     @if($presensi->waktu_masuk)
-                                    <p class="mb-2">
-                                        <strong>Waktu:</strong> {{ $presensi->waktu_masuk->format('H:i:s') }}
-                                    </p>
-                                    <p class="mb-2">
-                                        <strong>Lokasi:</strong><br>
-                                        <small class="text-muted">
-                                            Lat: {{ $presensi->latitude_masuk }},
-                                            Long: {{ $presensi->longitude_masuk }}
-                                        </small>
-                                    </p>
-                                    @if($presensi->foto_masuk)
-                                    <p class="mb-0">
-                                        <strong>Foto:</strong><br>
-                                        <a href="{{ asset('storage/' . $presensi->foto_masuk) }}" target="_blank">
-                                            <img src="{{ asset('storage/' . $presensi->foto_masuk) }}"
-                                                class="img-fluid rounded mt-2"
-                                                style="max-height: 200px;">
-                                        </a>
-                                    </p>
-                                    @endif
+                                        <p class="mb-2">
+                                            <strong>Waktu:</strong> {{ $presensi->waktu_masuk->format('H:i:s') }}
+                                        </p>
+                                        <p class="mb-2">
+                                            <strong>Lokasi:</strong><br>
+                                            <small class="text-muted">
+                                                Lat: {{ $presensi->latitude_masuk }}, 
+                                                Long: {{ $presensi->longitude_masuk }}
+                                            </small>
+                                        </p>
+                                        @if($presensi->foto_masuk)
+                                        <p class="mb-0">
+                                            <strong>Foto:</strong><br>
+                                            <a href="{{ asset('storage/' . $presensi->foto_masuk) }}" target="_blank">
+                                                <img src="{{ asset('storage/' . $presensi->foto_masuk) }}" 
+                                                     class="img-fluid rounded mt-2" 
+                                                     style="max-height: 200px;">
+                                            </a>
+                                        </p>
+                                        @endif
                                     @else
-                                    <p class="text-muted">Belum presensi masuk</p>
+                                        <p class="text-muted">Belum presensi masuk</p>
                                     @endif
                                 </div>
                             </div>
                         </div>
+                        
                         <div class="col-md-6">
                             <div class="card border">
                                 <div class="card-body">
@@ -85,37 +86,37 @@
                                         Presensi Keluar
                                     </h6>
                                     @if($presensi->waktu_keluar)
-                                    <p class="mb-2">
-                                        <strong>Waktu:</strong> {{ $presensi->waktu_keluar->format('H:i:s') }}
-                                    </p>
-                                    <p class="mb-2">
-                                        <strong>Durasi Kerja:</strong> {{ $presensi->getDurasiKerja() }}
-                                    </p>
-                                    <p class="mb-2">
-                                        <strong>Lokasi:</strong><br>
-                                        <small class="text-muted">
-                                            Lat: {{ $presensi->latitude_keluar }},
-                                            Long: {{ $presensi->longitude_keluar }}
-                                        </small>
-                                    </p>
-                                    @if($presensi->foto_keluar)
-                                    <p class="mb-0">
-                                        <strong>Foto:</strong><br>
-                                        <a href="{{ asset('storage/' . $presensi->foto_keluar) }}" target="_blank">
-                                            <img src="{{ asset('storage/' . $presensi->foto_keluar) }}"
-                                                class="img-fluid rounded mt-2"
-                                                style="max-height: 200px;">
-                                        </a>
-                                    </p>
-                                    @endif
+                                        <p class="mb-2">
+                                            <strong>Waktu:</strong> {{ $presensi->waktu_keluar->format('H:i:s') }}
+                                        </p>
+                                        <p class="mb-2">
+                                            <strong>Durasi Kerja:</strong> {{ $presensi->getDurasiKerja() }}
+                                        </p>
+                                        <p class="mb-2">
+                                            <strong>Lokasi:</strong><br>
+                                            <small class="text-muted">
+                                                Lat: {{ $presensi->latitude_keluar }}, 
+                                                Long: {{ $presensi->longitude_keluar }}
+                                            </small>
+                                        </p>
+                                        @if($presensi->foto_keluar)
+                                        <p class="mb-0">
+                                            <strong>Foto:</strong><br>
+                                            <a href="{{ asset('storage/' . $presensi->foto_keluar) }}" target="_blank">
+                                                <img src="{{ asset('storage/' . $presensi->foto_keluar) }}" 
+                                                     class="img-fluid rounded mt-2" 
+                                                     style="max-height: 200px;">
+                                            </a>
+                                        </p>
+                                        @endif
                                     @else
-                                    <p class="text-muted">Belum presensi keluar</p>
+                                        <p class="text-muted">Belum presensi keluar</p>
                                     @endif
                                 </div>
                             </div>
                         </div>
                     </div>
-
+                    
                     <!-- Log Aktivitas -->
                     <div class="card border mb-4">
                         <div class="card-header bg-light">
@@ -148,7 +149,7 @@
                             @endforelse
                         </div>
                     </div>
-
+                    
                     <!-- Izin (jika ada) -->
                     @if($presensi->izins->count() > 0)
                     <div class="card border">
@@ -164,11 +165,11 @@
                                 <div class="d-flex justify-content-between mb-2">
                                     <span class="badge bg-secondary">{{ $izin->getJenisIzinLabel() }}</span>
                                     @if($izin->status_izin === 'disetujui')
-                                    <span class="badge bg-success">Disetujui</span>
+                                        <span class="badge bg-success">Disetujui</span>
                                     @elseif($izin->status_izin === 'ditolak')
-                                    <span class="badge bg-danger">Ditolak</span>
+                                        <span class="badge bg-danger">Ditolak</span>
                                     @else
-                                    <span class="badge bg-warning">Menunggu</span>
+                                        <span class="badge bg-warning">Menunggu</span>
                                     @endif
                                 </div>
                                 <p class="small mb-1"><strong>Waktu:</strong> {{ $izin->waktu_izin->format('d M Y H:i') }}</p>
@@ -178,12 +179,18 @@
                         </div>
                     </div>
                     @endif
-
-                    <!-- Tombol Kembali -->
+                    
+                    <!-- Tombol Kembali - DYNAMIC berdasarkan parameter 'from' -->
                     <div class="mt-4">
-                        <a href="{{ route('rekap.index') }}" class="btn btn-secondary">
-                            <i class="bi bi-arrow-left"></i> Kembali
-                        </a>
+                        @if(isset($from) && $from === 'dashboard')
+                            <a href="{{ route('dashboard') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
+                            </a>
+                        @else
+                            <a href="{{ route('rekap.index') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali ke Rekap
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

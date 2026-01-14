@@ -1,0 +1,16 @@
+git clone https://github.com/rrrendi/RastekPresence.git
+cd RastekPresence
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
+//sesuaikan .env
+php artisan migrate --seed  //php artisan migrate:fresh --seed
+php artisan storage:link
+npm run dev     //Compile untuk development
+npm run build   //ATAU untuk production
+php artisan serve
+
+login admin
+email: admin123@gmail.com
+password: admin123

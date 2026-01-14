@@ -78,8 +78,8 @@ class RekapController extends Controller
         ));
     }
     
-    // Detail rekap per hari
-    public function detail($id)
+    // Detail rekap per hari - UPDATED dengan parameter from
+    public function detail($id, Request $request)
     {
         $user = Auth::user();
         $presensi = Presensi::with(['user', 'logAktivitas', 'izins'])->findOrFail($id);
@@ -89,7 +89,10 @@ class RekapController extends Controller
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
         
-        return view('rekap.detail', compact('presensi'));
+        // Ambil parameter 'from' untuk menentukan redirect back
+        $from = $request->query('from', 'rekap'); // default ke 'rekap'
+        
+        return view('rekap.detail', compact('presensi', 'from'));
     }
     
     // Export ke Excel

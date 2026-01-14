@@ -49,6 +49,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [RekapController::class, 'index'])->name('index');
         Route::get('/{id}/detail', [RekapController::class, 'detail'])->name('detail');
         Route::get('/export', [RekapController::class, 'export'])->name('export');
+        Route::get('/presensi/{id}/detail-dashboard', [RekapController::class, 'detail'])->name('presensi.detail-dashboard');
     });
 
     // Pengaturan (Admin Only)
