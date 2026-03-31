@@ -34,12 +34,22 @@ class IzinController extends Controller
     // Halaman form pengajuan izin
     public function create()
     {
+        // PERBAIKAN: Cek jika admin, tolak aksesnya
+        if (Auth::user()->peran === 'admin') {
+            abort(403, 'Admin tidak perlu mengajukan izin.');
+        }
+
         return view('izin.create');
     }
     
     // Proses pengajuan izin
     public function store(Request $request)
     {
+        // PERBAIKAN: Pastikan admin tidak bisa memproses fungsi ini via Postman/API
+        if (Auth::user()->peran === 'admin') {
+            abort(403, 'Admin tidak perlu mengajukan izin.');
+        }
+
         $request->validate([
             'jenis_izin' => 'required|in:sakit,kuliah,keperluan_lain',
             'keterangan' => 'required|string|max:1000',
@@ -62,7 +72,6 @@ class IzinController extends Controller
         
         $waktuIzin = Carbon::parse($request->waktu_izin);
         
-        // Cek apakah ada presensi hari ini jika tipe izin adalah saat_kerja
         $presensiId = null;
         if ($request->tipe_izin === 'saat_kerja') {
             $presensi = Presensi::where('user_id', $user->id)
@@ -75,12 +84,16 @@ class IzinController extends Controller
             
             $presensiId = $presensi->id;
         } else {
-            // Jika izin sebelum masuk, buat presensi dengan status izin
-            $presensi = Presensi::create([
-                'user_id' => $user->id,
-                'tanggal' => $waktuIzin->toDateString(),
-                'status' => 'izin',
-            ]);
+            // PERBAIKAN: Gunakan firstOrCreate agar jika dia pernah buat lalu buat lagi, tidak terjadi double data di database.
+            $presensi = Presensi::firstOrCreate(
+                [
+                    'user_id' => $user->id,
+                    'tanggal' => $waktuIzin->toDateString()
+                ],
+                [
+                    'status' => 'izin'
+                ]
+            );
             
             $presensiId = $presensi->id;
         }
@@ -128,8 +141,9 @@ class IzinController extends Controller
             'status_izin' => 'disetujui',
         ]);
         
-        // Update status presensi menjadi izin
-        if ($izin->presensi) {
+        // PERBAIKAN: Hanya ubah status jadi izin jika izinnya "sebelum_masuk" (seharian).
+        // Jika izin "saat_kerja" (setengah hari), biarkan statusnya tetap Hadir/Terlambat, jangan dirusak.
+        if ($izin->presensi && $izin->tipe_izin === 'sebelum_masuk') {
             $izin->presensi->update([
                 'status' => 'izin',
             ]);

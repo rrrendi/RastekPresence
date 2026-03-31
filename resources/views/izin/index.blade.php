@@ -4,15 +4,16 @@
 
 @section('content')
 <div class="container-fluid">
-    <!-- Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h4 class="mb-0">Daftar Izin</h4>
+        
+        @if(Auth::user()->peran !== 'admin')
         <a href="{{ route('izin.create') }}" class="btn btn-primary">
             <i class="bi bi-plus-circle"></i> Ajukan Izin Baru
         </a>
+        @endif
     </div>
     
-    <!-- Filter (Admin Only) -->
     @if(Auth::user()->peran === 'admin')
     <div class="card mb-4">
         <div class="card-body">
@@ -45,7 +46,6 @@
     </div>
     @endif
     
-    <!-- Daftar Izin -->
     <div class="card">
         <div class="card-body">
             <div class="table-responsive">
@@ -107,7 +107,6 @@
                 </table>
             </div>
             
-            <!-- Pagination -->
             <div class="mt-3">
                 {{ $izins->links() }}
             </div>

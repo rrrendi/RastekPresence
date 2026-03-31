@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Presensi;
 use App\Models\LogAktivitas;
 use App\Models\Pengaturan;
+use App\Models\Izin;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
@@ -55,6 +56,17 @@ class PresensiController extends Controller
         $user = Auth::user();
         $pengaturan = Pengaturan::getSettings();
         
+        // PERBAIKAN: Cek apakah pegawai sedang cuti/izin seharian ini yang SUDAH DISETUJUI
+        $izinHariIni = Izin::where('user_id', $user->id)
+            ->whereDate('waktu_izin', today())
+            ->where('status_izin', 'disetujui')
+            ->where('tipe_izin', 'sebelum_masuk')
+            ->first();
+
+        if ($izinHariIni) {
+            return back()->with('error', 'Anda tidak bisa melakukan presensi masuk. Status Anda hari ini adalah Izin: ' . ucfirst($izinHariIni->jenis_izin));
+        }
+
         // Cek apakah sudah presensi hari ini
         $presensiHariIni = Presensi::where('user_id', $user->id)
             ->whereDate('tanggal', today())

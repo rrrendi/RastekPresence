@@ -4,31 +4,38 @@
 
 @section('content')
 <div class="container-fluid">
-    <!-- Welcome Card -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card bg-gradient text-black" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                <div class="card-body py-4">
-                    <h3 class="mb-2">Selamat Datang, {{ Auth::user()->nama }}! 👋</h3>
-                    <p class="mb-0">{{ Auth::user()->jabatan }} - {{ Auth::user()->divisi }}</p>
+            <div class="card border-0 shadow-sm text-white rounded-4" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);">
+                <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+                    <div class="mb-3 mb-md-0 text-center text-md-start">
+                        <h4 class="mb-1 fw-bold">Selamat Datang, {{ Auth::user()->nama }}! 👋</h4>
+                        <p class="mb-0 text-white-50">{{ Auth::user()->jabatan }} - {{ Auth::user()->divisi }}</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                        <span class="badge bg-white text-primary px-3 py-2 rounded-pill shadow-sm fs-6 fw-normal">
+                            <i class="bi bi-clock me-1"></i> {{ $pengaturan->jam_masuk }} - {{ $pengaturan->jam_keluar }}
+                        </span>
+                        <span class="badge bg-white text-primary px-3 py-2 rounded-pill shadow-sm fs-6 fw-normal">
+                            <i class="bi bi-geo-alt me-1"></i> Radius: {{ $pengaturan->radius_presensi }}m
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
     
-    <!-- Statistik Bulan Ini -->
     <div class="row g-4 mb-4">
         <div class="col-md-4">
-            <div class="card stat-card success">
+            <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-success border-4">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <p class="text-muted mb-1">Total Hadir</p>
-                            <h3 class="mb-0">{{ $totalHadir }} Hari</h3>
-                            <small class="text-muted">Bulan ini</small>
+                            <p class="text-muted mb-1 fw-medium">Total Hadir</p>
+                            <h3 class="mb-0 fw-bold">{{ $totalHadir }} <span class="fs-6 text-muted fw-normal">Hari</span></h3>
                         </div>
-                        <div class="text-success" style="font-size: 2.5rem;">
-                            <i class="bi bi-calendar-check"></i>
+                        <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="bi bi-calendar-check fs-3"></i>
                         </div>
                     </div>
                 </div>
@@ -36,16 +43,15 @@
         </div>
         
         <div class="col-md-4">
-            <div class="card stat-card warning">
+            <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-warning border-4">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <p class="text-muted mb-1">Terlambat</p>
-                            <h3 class="mb-0">{{ $totalTerlambat }} Kali</h3>
-                            <small class="text-muted">Bulan ini</small>
+                            <p class="text-muted mb-1 fw-medium">Keterlambatan</p>
+                            <h3 class="mb-0 fw-bold">{{ $totalTerlambat }} <span class="fs-6 text-muted fw-normal">Kali</span></h3>
                         </div>
-                        <div class="text-warning" style="font-size: 2.5rem;">
-                            <i class="bi bi-clock-history"></i>
+                        <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="bi bi-clock-history fs-3"></i>
                         </div>
                     </div>
                 </div>
@@ -53,16 +59,15 @@
         </div>
         
         <div class="col-md-4">
-            <div class="card stat-card info">
+            <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-info border-4">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <p class="text-muted mb-1">Izin</p>
-                            <h3 class="mb-0">{{ $totalIzin }} Kali</h3>
-                            <small class="text-muted">Bulan ini</small>
+                            <p class="text-muted mb-1 fw-medium">Total Izin</p>
+                            <h3 class="mb-0 fw-bold">{{ $totalIzin }} <span class="fs-6 text-muted fw-normal">Kali</span></h3>
                         </div>
-                        <div class="text-info" style="font-size: 2.5rem;">
-                            <i class="bi bi-file-earmark-text"></i>
+                        <div class="bg-info bg-opacity-10 text-info p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="bi bi-file-earmark-text fs-3"></i>
                         </div>
                     </div>
                 </div>
@@ -70,175 +75,118 @@
         </div>
     </div>
     
-    <!-- Status Presensi Hari Ini -->
-    <div class="row g-4 mb-4">
-        <div class="col-lg-8">
-            <div class="card">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Status Presensi Hari Ini</h5>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 pb-0 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-activity text-primary me-2"></i>Status Presensi Hari Ini
+                    </h5>
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('presensi.index') }}" class="btn btn-primary shadow-sm px-4 rounded-pill">
+                            <i class="bi bi-fingerprint me-1"></i> Buka Mesin Absen
+                        </a>
+                        <a href="{{ route('izin.create') }}" class="btn btn-outline-secondary px-3 rounded-pill">
+                            <i class="bi bi-pencil-square me-1"></i> Ajukan Izin
+                        </a>
+                        <a href="{{ route('rekap.index') }}" class="btn btn-outline-secondary px-3 rounded-pill">
+                            <i class="bi bi-journal-text"></i> Rekap
+                        </a>
+                    </div>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-4">
                     @if($presensiHariIni)
-                        <div class="row text-center">
-                            <div class="col-md-6 mb-3 mb-md-0">
-                                <div class="p-3 border rounded">
-                                    <i class="bi bi-box-arrow-in-right text-success" style="font-size: 2rem;"></i>
-                                    <h6 class="mt-2 mb-1">Waktu Masuk</h6>
+                        <div class="row g-4 text-center">
+                            <div class="col-md-6">
+                                <div class="p-4 border border-success border-opacity-25 bg-success bg-opacity-10 rounded-4 h-100">
+                                    <h6 class="text-success fw-bold mb-3">WAKTU MASUK</h6>
                                     @if($presensiHariIni->waktu_masuk)
-                                        <h4 class="text-success mb-0">{{ $presensiHariIni->waktu_masuk->format('H:i') }}</h4>
+                                        <h2 class="text-success fw-bolder mb-2">{{ $presensiHariIni->waktu_masuk->format('H:i') }}</h2>
                                         @if($presensiHariIni->status === 'terlambat')
-                                            <small class="text-warning">
-                                                <i class="bi bi-exclamation-triangle"></i>
-                                                Terlambat {{ $presensiHariIni->hitungKeterlambatan() }} menit
-                                            </small>
+                                            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                                                <i class="bi bi-exclamation-triangle me-1"></i> Terlambat {{ $presensiHariIni->hitungKeterlambatan() }}
+                                            </span>
                                         @else
-                                            <small class="text-success">
-                                                <i class="bi bi-check-circle"></i>
-                                                Tepat waktu
-                                            </small>
+                                            <span class="badge bg-success px-3 py-2 rounded-pill">
+                                                <i class="bi bi-check-circle me-1"></i> Tepat waktu
+                                            </span>
                                         @endif
                                     @else
-                                        <h4 class="text-muted mb-0">Belum Presensi</h4>
+                                        <h4 class="text-muted fw-normal mb-0">Belum Absen</h4>
                                     @endif
                                 </div>
                             </div>
                             
                             <div class="col-md-6">
-                                <div class="p-3 border rounded">
-                                    <i class="bi bi-box-arrow-right text-danger" style="font-size: 2rem;"></i>
-                                    <h6 class="mt-2 mb-1">Waktu Keluar</h6>
+                                <div class="p-4 border border-danger border-opacity-25 bg-danger bg-opacity-10 rounded-4 h-100">
+                                    <h6 class="text-danger fw-bold mb-3">WAKTU PULANG</h6>
                                     @if($presensiHariIni->waktu_keluar)
-                                        <h4 class="text-danger mb-0">{{ $presensiHariIni->waktu_keluar->format('H:i') }}</h4>
-                                        <small class="text-muted">
-                                            Durasi: {{ $presensiHariIni->getDurasiKerja() }}
-                                        </small>
+                                        <h2 class="text-danger fw-bolder mb-2">{{ $presensiHariIni->waktu_keluar->format('H:i') }}</h2>
+                                        <span class="badge bg-secondary px-3 py-2 rounded-pill">
+                                            <i class="bi bi-hourglass-split me-1"></i> Durasi: {{ $presensiHariIni->getDurasiKerja() }}
+                                        </span>
                                     @else
-                                        <h4 class="text-muted mb-0">Belum Presensi</h4>
+                                        <div class="d-flex align-items-center justify-content-center h-50">
+                                            <h4 class="text-muted fw-normal mb-0">Belum Absen</h4>
+                                        </div>
                                     @endif
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="mt-3 text-center">
-                            <a href="{{ route('presensi.index') }}" class="btn btn-primary btn-lg">
-                                <i class="bi bi-calendar-check"></i> Kelola Presensi
-                            </a>
-                        </div>
                     @else
-                        <div class="text-center py-4">
-                            <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
-                            <h5 class="mt-3 text-muted">Anda belum melakukan presensi hari ini</h5>
-                            <p class="text-muted">Jam kerja: {{ $pengaturan->jam_masuk }} - {{ $pengaturan->jam_keluar }}</p>
-                            <a href="{{ route('presensi.index') }}" class="btn btn-primary btn-lg mt-2">
-                                <i class="bi bi-calendar-check"></i> Mulai Presensi
-                            </a>
+                        <div class="text-center py-5 bg-light rounded-4 border border-dashed">
+                            <i class="bi bi-calendar-x text-secondary opacity-50" style="font-size: 3.5rem;"></i>
+                            <h5 class="mt-3 text-secondary fw-bold">Anda belum melakukan presensi hari ini</h5>
+                            <p class="text-muted mb-0">Silakan klik tombol "Buka Mesin Absen" di atas untuk mencatat kehadiran.</p>
                         </div>
                     @endif
                 </div>
             </div>
         </div>
-        
-        <!-- Quick Actions -->
-        <div class="col-lg-4">
-            <div class="card">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Menu Cepat</h5>
-                </div>
-                <div class="card-body">
-                    <div class="d-grid gap-2">
-                        <a href="{{ route('presensi.index') }}" class="btn btn-outline-primary">
-                            <i class="bi bi-calendar-check"></i> Presensi
-                        </a>
-                        <a href="{{ route('izin.create') }}" class="btn btn-outline-warning">
-                            <i class="bi bi-file-earmark-plus"></i> Ajukan Izin
-                        </a>
-                        <a href="{{ route('rekap.index') }}" class="btn btn-outline-info">
-                            <i class="bi bi-file-earmark-bar-graph"></i> Lihat Rekap
-                        </a>
-                        <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary">
-                            <i class="bi bi-person"></i> Edit Profil
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="card mt-3">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Info</h5>
-                </div>
-                <div class="card-body">
-                    <div class="mb-2">
-                        <small class="text-muted">Jam Masuk</small>
-                        <div class="fw-bold">{{ $pengaturan->jam_masuk }}</div>
-                    </div>
-                    <div class="mb-2">
-                        <small class="text-muted">Jam Keluar</small>
-                        <div class="fw-bold">{{ $pengaturan->jam_keluar }}</div>
-                    </div>
-                    <div class="mb-2">
-                        <small class="text-muted">Toleransi Keterlambatan</small>
-                        <div class="fw-bold">{{ $pengaturan->toleransi_keterlambatan }} Menit</div>
-                    </div>
-                    <div>
-                        <small class="text-muted">Radius Presensi</small>
-                        <div class="fw-bold">{{ $pengaturan->radius_presensi }} Meter</div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
     
-    <!-- Riwayat Presensi -->
     <div class="row g-4">
         <div class="col-lg-7">
-            <div class="card">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Riwayat Presensi 7 Hari Terakhir</h5>
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom pt-4 pb-3">
+                    <h6 class="mb-0 fw-bold"><i class="bi bi-clock-history me-2 text-primary"></i>Riwayat 7 Hari Terakhir</h6>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover">
-                            <thead>
+                        <table class="table table-hover align-middle mb-0 text-center">
+                            <thead class="table-light">
                                 <tr>
-                                    <th>Tanggal</th>
-                                    <th>Masuk</th>
-                                    <th>Keluar</th>
-                                    <th>Status</th>
+                                    <th class="py-3">Tanggal</th>
+                                    <th class="py-3">Masuk</th>
+                                    <th class="py-3">Keluar</th>
+                                    <th class="py-3">Status</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($riwayatPresensi as $presensi)
                                 <tr>
-                                    <td>{{ $presensi->tanggal->format('d M Y') }}</td>
-                                    <td>
-                                        @if($presensi->waktu_masuk)
-                                            {{ $presensi->waktu_masuk->format('H:i') }}
-                                        @else
-                                            <span class="text-muted">-</span>
-                                        @endif
+                                    <td class="py-3">{{ $presensi->tanggal->format('d M Y') }}</td>
+                                    <td class="py-3 fw-bold text-success">
+                                        {{ $presensi->waktu_masuk ? $presensi->waktu_masuk->format('H:i') : '-' }}
                                     </td>
-                                    <td>
-                                        @if($presensi->waktu_keluar)
-                                            {{ $presensi->waktu_keluar->format('H:i') }}
-                                        @else
-                                            <span class="text-muted">-</span>
-                                        @endif
+                                    <td class="py-3 fw-bold text-danger">
+                                        {{ $presensi->waktu_keluar ? $presensi->waktu_keluar->format('H:i') : '-' }}
                                     </td>
-                                    <td>
+                                    <td class="py-3">
                                         @if($presensi->status === 'hadir')
-                                            <span class="badge bg-success">Hadir</span>
+                                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">Hadir</span>
                                         @elseif($presensi->status === 'terlambat')
-                                            <span class="badge bg-warning">Terlambat</span>
+                                            <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2 rounded-pill text-dark">Terlambat</span>
                                         @elseif($presensi->status === 'izin')
-                                            <span class="badge bg-info">Izin</span>
+                                            <span class="badge bg-info bg-opacity-10 text-info px-3 py-2 rounded-pill">Izin</span>
                                         @else
-                                            <span class="badge bg-danger">Alpa</span>
+                                            <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">Alpa</span>
                                         @endif
                                     </td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted">Belum ada riwayat presensi</td>
+                                    <td colspan="4" class="text-center text-muted py-5">Belum ada riwayat presensi</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -248,36 +196,35 @@
             </div>
         </div>
         
-        <!-- Riwayat Izin -->
         <div class="col-lg-5">
-            <div class="card">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Riwayat Izin Terbaru</h5>
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom pt-4 pb-3">
+                    <h6 class="mb-0 fw-bold"><i class="bi bi-envelope-paper me-2 text-warning"></i>Status Izin Terbaru</h6>
                 </div>
-                <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                <div class="card-body p-4" style="max-height: 400px; overflow-y: auto;">
                     @forelse($izinTerbaru as $izin)
-                    <div class="border rounded p-3 mb-3">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="badge bg-secondary">{{ $izin->getJenisIzinLabel() }}</span>
+                    <div class="border rounded-3 p-3 mb-3 bg-light">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-secondary px-2 py-1">{{ $izin->getJenisIzinLabel() }}</span>
                             @if($izin->status_izin === 'menunggu')
-                                <span class="badge bg-warning">Menunggu</span>
+                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Menunggu</span>
                             @elseif($izin->status_izin === 'disetujui')
-                                <span class="badge bg-success">Disetujui</span>
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Disetujui</span>
                             @else
-                                <span class="badge bg-danger">Ditolak</span>
+                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Ditolak</span>
                             @endif
                         </div>
-                        <div class="small text-muted mb-1">
-                            <i class="bi bi-calendar"></i>
-                            {{ $izin->waktu_izin->format('d M Y H:i') }}
+                        <div class="small fw-bold text-dark mb-1">
+                            <i class="bi bi-calendar-event text-muted me-1"></i>
+                            {{ $izin->waktu_izin->format('d M Y') }}
                         </div>
-                        <div class="small">{{ Str::limit($izin->keterangan, 100) }}</div>
-                        <a href="{{ route('izin.show', $izin) }}" class="btn btn-sm btn-outline-primary mt-2">
-                            Lihat Detail
-                        </a>
+                        <p class="small text-muted mb-0 fst-italic">"{{ Str::limit($izin->keterangan, 60) }}"</p>
                     </div>
                     @empty
-                    <p class="text-muted text-center">Belum ada riwayat izin</p>
+                    <div class="text-center py-5">
+                        <i class="bi bi-folder-x text-muted opacity-50 mb-2" style="font-size: 2.5rem;"></i>
+                        <p class="text-muted mb-0">Belum ada riwayat pengajuan izin</p>
+                    </div>
                     @endforelse
                 </div>
             </div>

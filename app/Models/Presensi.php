@@ -84,7 +84,7 @@ class Presensi extends Model
         return false;
     }
 
-    // Hitung keterlambatan dalam menit
+    // PERBAIKAN: Hitung keterlambatan dalam format Jam dan Menit
     public function hitungKeterlambatan()
     {
         if ($this->isTerlambat()) {
@@ -92,8 +92,18 @@ class Presensi extends Model
             $jamMasuk = Carbon::parse($pengaturan->jam_masuk);
             $waktuMasuk = Carbon::parse($this->waktu_masuk);
             
-            return $waktuMasuk->diffInMinutes($jamMasuk);
+            // Gunakan abs() untuk menghilangkan minus dan (int) untuk menghilangkan desimal pecahan
+            $totalMenit = (int) abs($waktuMasuk->diffInMinutes($jamMasuk));
+            
+            $jam = floor($totalMenit / 60);
+            $menit = $totalMenit % 60;
+            
+            if ($jam > 0) {
+                return "{$jam} jam {$menit} menit";
+            }
+            
+            return "{$menit} menit";
         }
-        return 0;
+        return "0 menit";
     }
 }

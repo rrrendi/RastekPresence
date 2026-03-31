@@ -7,9 +7,11 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize; // Tambahkan library ini
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class RekapPresensiExport implements FromCollection, WithHeadings, WithMapping, WithStyles
+// Tambahkan "ShouldAutoSize" pada implements
+class RekapPresensiExport implements FromCollection, WithHeadings, WithMapping, WithStyles, ShouldAutoSize
 {
     protected $presensis;
     
@@ -57,6 +59,7 @@ class RekapPresensiExport implements FromCollection, WithHeadings, WithMapping, 
     public function styles(Worksheet $sheet)
     {
         return [
+            // Baris pertama (Headings) dibuat tebal (bold)
             1 => ['font' => ['bold' => true]],
         ];
     }

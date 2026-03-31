@@ -8,25 +8,20 @@
 
     <title>{{ config('app.name', 'RastekPresence') }} - Login</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --primary: #4F46E5;
             --primary-dark: #4338CA;
             --secondary: #7C3AED;
-            --secondary-dark: #6D28D9;
-            --accent: #EC4899;
-            --dark: #1E293B;
+            --dark: #0f172a;
             --light: #F8FAFC;
         }
 
@@ -38,112 +33,65 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Poppins', sans-serif;
             position: relative;
-            overflow: hidden;
+            background-image: url('{{ asset("images/image.png") }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
-        /* Animated Background */
         body::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-            animation: pulse 8s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-
-        /* Floating Shapes */
-        .shape {
-            position: absolute;
-            opacity: 0.1;
-            animation: float 20s infinite ease-in-out;
-        }
-
-        .shape-1 {
-            width: 300px;
-            height: 300px;
-            background: white;
-            border-radius: 50%;
-            top: -100px;
-            left: -100px;
-            animation-delay: 0s;
-        }
-
-        .shape-2 {
-            width: 200px;
-            height: 200px;
-            background: white;
-            border-radius: 50%;
-            bottom: -50px;
-            right: -50px;
-            animation-delay: 5s;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-30px) rotate(180deg);
-            }
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 100%);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 1;
         }
 
         .login-wrapper {
             width: 100%;
-            max-width: 480px;
+            max-width: 450px;
             padding: 1.5rem;
             position: relative;
-            z-index: 10;
+            z-index: 2;
             animation: slideIn 0.6s ease-out;
         }
 
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .login-card {
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 24px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
             overflow: hidden;
         }
 
-        /* Header */
         .login-header {
             text-align: center;
-            padding: 3rem 2rem 2rem;
-            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05));
-            border-bottom: 1px solid rgba(79, 70, 229, 0.1);
+            padding: 2.5rem 2rem 1.5rem;
+            background: transparent;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
 
         .logo-container {
-            width: 80px;
-            height: 80px;
+            width: 75px;
+            height: 75px;
             margin: 0 auto 1.25rem;
-            border-radius: 20px;
+            border-radius: 18px;
             background: white;
-            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.2);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -163,92 +111,73 @@
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 16px;
+            border-radius: 14px;
             color: white;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 800;
         }
 
         .login-title {
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--dark);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .login-subtitle {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: #64748B;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
+            font-weight: 500;
+            margin-bottom: 0;
         }
 
-        .login-description {
-            font-size: 0.85rem;
-            color: #94A3B8;
-            font-weight: 400;
-        }
-
-        /* Form Body */
         .login-body {
             padding: 2rem;
         }
 
         .form-label {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--dark);
             margin-bottom: 0.5rem;
         }
 
+        /* PERBAIKAN: Input Field yang Bersih & Konsisten Lengkungannya */
         .form-control {
-            border-radius: 12px;
-            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 14px !important; /* Paksa melengkung di semua sisi */
+            padding: 0.8rem 1.25rem; /* Padding diperlebar agar text tidak mepet */
             border: 2px solid #E2E8F0;
             font-size: 0.95rem;
             transition: all 0.3s ease;
         }
 
         .form-control:focus {
+            background: white;
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
             outline: none;
         }
 
         .form-control::placeholder {
-            color: #CBD5E1;
-        }
-
-        .input-group {
-            position: relative;
-        }
-
-        .input-icon {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
             color: #94A3B8;
-            font-size: 1.1rem;
-            pointer-events: none;
+            font-weight: 400;
         }
 
-        .form-control.with-icon {
-            padding-left: 2.75rem;
-        }
-
+        /* PERBAIKAN: Posisi Mata (Password Toggle) */
         .password-toggle {
             position: absolute;
-            right: 1rem;
+            right: 1.25rem;
             top: 50%;
             transform: translateY(-50%);
             color: #94A3B8;
             cursor: pointer;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             transition: color 0.3s ease;
+            z-index: 10;
         }
 
         .password-toggle:hover {
@@ -258,6 +187,7 @@
         .form-check-input {
             border-radius: 6px;
             border: 2px solid #E2E8F0;
+            cursor: pointer;
         }
 
         .form-check-input:checked {
@@ -266,23 +196,24 @@
         }
 
         .form-check-label {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #64748B;
             font-weight: 500;
+            cursor: pointer;
         }
 
-        /* Alert */
         .alert {
-            border-radius: 12px;
+            border-radius: 14px;
             border: none;
             padding: 1rem;
             margin-bottom: 1.5rem;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .alert-danger {
             background: #FEE2E2;
             color: #991B1B;
+            border-left: 4px solid #DC2626;
         }
 
         .alert ul {
@@ -290,19 +221,10 @@
             padding-left: 1.25rem;
         }
 
-        .alert li {
-            margin-bottom: 0.25rem;
-        }
-
-        .alert li:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Button */
         .btn-login {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: var(--primary);
             border: none;
-            border-radius: 12px;
+            border-radius: 14px; /* Disamakan dengan form input */
             padding: 0.875rem 1.5rem;
             font-weight: 600;
             color: white;
@@ -313,24 +235,20 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
         }
 
         .btn-login:hover {
-            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));
+            background: var(--secondary);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
             color: white;
-        }
-
-        .btn-login:active {
-            transform: translateY(0);
         }
 
         .btn-login i {
             font-size: 1.1rem;
         }
 
-        /* Links */
         a {
             color: var(--primary);
             text-decoration: none;
@@ -343,115 +261,43 @@
         }
 
         .forgot-password {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
-        /* Footer */
         .login-footer {
             text-align: center;
             padding: 1.5rem 2rem;
-            background: var(--light);
-            border-top: 1px solid #E2E8F0;
-        }
-
-        .footer-text {
-            font-size: 0.85rem;
-            color: #64748B;
-            margin-bottom: 0.5rem;
+            background: rgba(0, 0, 0, 0.02);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
         }
 
         .back-to-home {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--primary);
+            font-size: 0.85rem;
+            color: var(--dark);
             font-weight: 600;
             transition: all 0.3s ease;
         }
 
         .back-to-home:hover {
-            color: var(--primary-dark);
-            transform: translateX(-2px);
+            color: var(--primary);
+            transform: translateX(-3px);
         }
 
-        /* Responsive */
-        @media (max-width: 576px) {
-            .login-wrapper {
-                padding: 1rem;
-            }
-
-            .login-card {
-                border-radius: 20px;
-            }
-
-            .login-header {
-                padding: 2rem 1.5rem 1.5rem;
-            }
-
-            .logo-container {
-                width: 70px;
-                height: 70px;
-                margin-bottom: 1rem;
-            }
-
-            .logo-fallback {
-                font-size: 1.75rem;
-            }
-
-            .login-title {
-                font-size: 1.5rem;
-            }
-
-            .login-subtitle {
-                font-size: 0.9rem;
-            }
-
-            .login-body {
-                padding: 1.5rem;
-            }
-
-            .form-label {
-                font-size: 0.85rem;
-            }
-
-            .form-control {
-                padding: 0.675rem 0.875rem;
-                font-size: 0.9rem;
-            }
-
-            .btn-login {
-                padding: 0.75rem 1.25rem;
-                font-size: 0.95rem;
-            }
-
-            .login-footer {
-                padding: 1.25rem 1.5rem;
-            }
-        }
-
-        /* Loading State */
         .btn-login:disabled {
-            opacity: 0.6;
+            opacity: 0.7;
             cursor: not-allowed;
-        }
-
-        .spinner-border-sm {
-            width: 1rem;
-            height: 1rem;
-            border-width: 2px;
+            transform: none;
+            box-shadow: none;
         }
     </style>
 </head>
 
 <body>
-    <!-- Floating Shapes -->
-    <div class="shape shape-1"></div>
-    <div class="shape shape-2"></div>
-
     <div class="login-wrapper">
         <div class="login-card">
-            <!-- Header -->
             <div class="login-header">
                 <div class="logo-container">
                     <img src="{{ asset('images/logo.png') }}" 
@@ -461,16 +307,15 @@
                     <div class="logo-fallback">RT</div>
                 </div>
                 <h1 class="login-title">RastekPresence</h1>
-                <p class="login-subtitle">PT Rastek Inovasi Digital</p>
-                <p class="login-description">Sistem Monitoring Kehadiran Pegawai & Magang</p>
+                <p class="login-subtitle">Sistem Monitoring Presensi</p>
             </div>
 
-            <!-- Body -->
             <div class="login-body">
                 @if ($errors->any())
-                <div class="alert alert-danger">
-                    <i class="bi bi-exclamation-circle me-2"></i>
-                    <strong>Login gagal!</strong>
+                <div class="alert alert-danger shadow-sm">
+                    <div class="d-flex align-items-center fw-bold mb-1">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i> Akses Ditolak!
+                    </div>
                     <ul>
                         @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -482,14 +327,12 @@
                 <form method="POST" action="{{ route('login') }}" id="loginForm">
                     @csrf
 
-                    <!-- Email Input -->
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <div class="input-group">
-                            <i class="bi bi-envelope input-icon"></i>
+                        <label class="form-label ms-1">Alamat Email</label>
+                        <div class="position-relative">
                             <input type="email" 
                                    name="email" 
-                                   class="form-control with-icon" 
+                                   class="form-control" 
                                    placeholder="nama@email.com"
                                    value="{{ old('email') }}"
                                    required 
@@ -497,51 +340,46 @@
                         </div>
                     </div>
 
-                    <!-- Password Input -->
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <div class="input-group">
-                            <i class="bi bi-lock input-icon"></i>
+                    <div class="mb-4">
+                        <label class="form-label ms-1">Password</label>
+                        <div class="position-relative">
                             <input type="password" 
                                    name="password" 
                                    id="password"
-                                   class="form-control with-icon" 
-                                   placeholder="Masukkan password"
+                                   class="form-control pe-5" 
+                                   placeholder="Masukkan password Anda"
                                    required>
                             <i class="bi bi-eye password-toggle" id="togglePassword"></i>
                         </div>
                     </div>
 
-                    <!-- Remember & Forgot Password -->
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <div class="form-check">
+                    <div class="d-flex justify-content-between align-items-center mb-4 px-1">
+                        <div class="form-check mb-0">
                             <input type="checkbox" 
                                    class="form-check-input" 
                                    name="remember" 
-                                   id="remember">
+                                   id="remember"
+                                   value="on">
                             <label class="form-check-label" for="remember">
-                                Ingat saya
+                                Ingat Saya
                             </label>
                         </div>
 
                         @if (Route::has('password.request'))
                         <a href="{{ route('password.request') }}" class="forgot-password">
-                            Lupa password?
+                            Lupa Password?
                         </a>
                         @endif
                     </div>
 
-                    <!-- Submit Button -->
                     <button type="submit" class="btn btn-login" id="loginBtn">
                         <i class="bi bi-box-arrow-in-right"></i>
-                        <span>Login</span>
+                        <span>Masuk ke Sistem</span>
                     </button>
                 </form>
             </div>
 
-            <!-- Footer -->
             <div class="login-footer">
-                <p class="footer-text">© {{ date('Y') }} PT Rastek Inovasi Digital. All rights reserved.</p>
                 <a href="{{ url('/') }}" class="back-to-home">
                     <i class="bi bi-arrow-left"></i>
                     <span>Kembali ke Beranda</span>
@@ -550,12 +388,10 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Custom JS -->
     <script>
-        // Password Toggle
+        // Password Toggle (Fungsi ikon mata)
         const togglePassword = document.getElementById('togglePassword');
         const password = document.getElementById('password');
 
@@ -564,32 +400,22 @@
                 const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
                 password.setAttribute('type', type);
                 
-                // Toggle icon
+                // Mengubah icon mata
                 this.classList.toggle('bi-eye');
                 this.classList.toggle('bi-eye-slash');
             });
         }
 
-        // Form Submit Loading State
+        // Animasi Loading saat tombol ditekan
         const loginForm = document.getElementById('loginForm');
         const loginBtn = document.getElementById('loginBtn');
 
         if (loginForm) {
             loginForm.addEventListener('submit', function() {
                 loginBtn.disabled = true;
-                loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Loading...';
+                loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memproses...';
             });
         }
-
-        // Auto-hide alerts after 5 seconds
-        const alerts = document.querySelectorAll('.alert');
-        alerts.forEach(alert => {
-            setTimeout(() => {
-                alert.style.transition = 'opacity 0.3s ease';
-                alert.style.opacity = '0';
-                setTimeout(() => alert.remove(), 300);
-            }, 5000);
-        });
     </script>
 </body>
 
